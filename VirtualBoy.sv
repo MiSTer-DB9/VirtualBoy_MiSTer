@@ -57,6 +57,12 @@ module emu
 	output        HDMI_BLACKOUT,
 	output        HDMI_BOB_DEINT,
 
+	input   [5:0] LFB_FMT,
+	input  [31:0] LFB_BASE,
+	input  [11:0] LFB_WIDTH,
+	input  [11:0] LFB_HEIGHT,
+	input  [13:0] LFB_STRIDE,
+
 `ifdef MISTER_FB
 	// Use framebuffer in DDRAM
 	// FB_FORMAT:
@@ -484,6 +490,8 @@ module emu
 		// [MiSTer-DB9-Pro END]
 		"R0,Reset;",
 		"J1,A,B,L,R,Select,Start,R.Right,R.Left,R.Down,R.Up,Save State;",
+		"jn,A,B,L,R,Select,Start,RX_RIGHT,RX_LEFT,RY_DOWN,RY_UP;",
+		"jp,A,B,L,R,Select,Start,RX_RIGHT,RX_LEFT,RY_DOWN,RY_UP;",
 		"v,15;",
 		"V,v",`BUILD_DATE
 	};
